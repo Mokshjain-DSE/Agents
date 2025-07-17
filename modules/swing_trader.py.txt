@@ -1,0 +1,17 @@
+import pandas as pd
+from utils.indicators import macd_crossover, rsi_range, volume_spike
+
+def identify_swing_trades(df):
+    selected = []
+
+    for _, row in df.iterrows():
+        if macd_crossover(row) and rsi_range(row, 40, 50) and volume_spike(row, 1.5):
+            selected.append({
+                'Symbol': row['Symbol'],
+                'CMP': row['Close'],
+                'MACD': row['MACD'],
+                'RSI': row['RSI'],
+                'Volume': row['Volume']
+            })
+
+    return pd.DataFrame(selected)

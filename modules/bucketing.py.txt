@@ -1,0 +1,10 @@
+capital = 60000
+allocations = {
+    'swing': 0.25,
+    'monthly': 0.35,
+    'quarterly': 0.30,
+    'bluechip': 0.10
+}
+
+swing_cap = capital * allocations['swing']
+monthly_cap = capital * allocations['monthly']

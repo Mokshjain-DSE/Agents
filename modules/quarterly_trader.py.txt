@@ -1,0 +1,13 @@
+def identify_quarterly_plays(df, season_month):
+    seasonal_sectors = {
+        'Q3': ['Auto', 'Logistics'],
+        'Q2': ['Fertilizer', 'Agrochemicals'],
+        'Q1': ['Textile', 'Hotels'],
+        'Q4': ['Infra', 'Power']
+    }
+
+    picks = df[(df['Sector'].isin(seasonal_sectors.get(season_month, []))) &
+               (df['Fundamentals'] == 'Good') &
+               (df['Price'] < df['52W High'] * 0.75)]  # upside potential
+
+    return picks
